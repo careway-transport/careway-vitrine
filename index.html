@@ -705,6 +705,8 @@
     .hero-award .award-icon { color: #E8B923; flex-shrink: 0; }
     .hero-award-top { background: rgba(232,185,35,0.14); border-color: rgba(232,185,35,0.4); color: #FBE8A6; }
     .award-icon { width: 14px; height: 14px; flex-shrink: 0; }
+    /* Petits ecrans : un titre long (ex. concours de Castres-Mazamet) passe sur deux lignes au lieu de deborder. */
+    @media (max-width: 480px) { .hero-award { white-space: normal; border-radius: 18px; line-height: 1.35; } }
     .prob-icon-blue { background: var(--blue-light) !important; color: var(--blue) !important; }
 
     /* ===========================================================
@@ -786,6 +788,7 @@
       <div class="hero-awards">
         <div class="hero-award"><svg class="award-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M9 12.5 7 21l5-2.5L17 21l-2-8.5"/></svg> Prix Coup de Cœur · Trophées e-Santé 2025</div>
         <div class="hero-award"><svg class="award-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M9 12.5 7 21l5-2.5L17 21l-2-8.5"/></svg> Lauréate CRECE 2026</div>
+        <div class="hero-award"><svg class="award-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M9 12.5 7 21l5-2.5L17 21l-2-8.5"/></svg> Lauréate du Concours Étudiant Créateur · Castres-Mazamet 2026</div>
         <div class="hero-award hero-award-top"><svg class="award-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M9 12.5 7 21l5-2.5L17 21l-2-8.5"/></svg> Lauréate nationale · Prix Pépite 2026</div>
       </div>
       <div class="hero-overline">La plateforme de coordination du transport sanitaire</div>
