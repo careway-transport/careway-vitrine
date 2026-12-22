@@ -513,7 +513,12 @@
     #actualites { padding: 90px 0; background: var(--off-white); border-top: 1px solid var(--border); }
     .actu-intro { text-align: center; margin-bottom: 52px; }
     .actu-intro .section-sub { margin: 0 auto; }
-    .actu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    /* Trois cartes a photo sur une ligne, la carte portrait (sans photo) en bandeau pleine largeur dessous :
+       aucune carte seule ni zone vide. Sous 1000 px, une colonne. */
+    .actu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .actu-card--wide { grid-column: 1 / -1; }
+    .actu-card--wide .actu-quote { font-size: 1.08rem; max-width: 62ch; }
+    @media (max-width: 1000px) { .actu-grid { grid-template-columns: minmax(0, 1fr); } }
     .actu-card { display: flex; flex-direction: column; background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r-lg); padding: 28px; transition: box-shadow 0.2s, transform 0.2s; }
     .actu-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); }
     .actu-photo { width: calc(100% + 56px); margin: -28px -28px 16px; max-width: none; aspect-ratio: 1/1; object-fit: cover; object-position: center; border-radius: var(--r-lg) var(--r-lg) 0 0; }
@@ -1235,7 +1240,7 @@
         <h3 class="actu-title">Prix Coup de Cœur du Jury</h3>
         <p class="actu-desc">Trophées de la e-Santé 2025, Castres-Mazamet - CareWay récompensée pour son approche de la coordination du transport sanitaire.</p>
       </div>
-      <div class="actu-card reveal" style="transition-delay:0.35s">
+      <div class="actu-card actu-card--wide reveal" style="transition-delay:0.35s">
         <span class="actu-badge">Portrait</span>
         <h3 class="actu-title">L'innovation au cœur d'ISIS</h3>
         <p class="actu-quote">« J'adore ma casquette de consultante métier [...] et l'entrepreneuriat me permet d'explorer une autre facette de l'innovation en santé. »</p>
