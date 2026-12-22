@@ -702,10 +702,9 @@
        pour rester dans le langage de forme deja etabli sur le site. */
     /* Reconnaissances : simple ligne de texte, sans pastille, sans icone, sans fond
        (retour de Romane, 22 decembre 2026 : les vignettes font "trop IA"). */
-    .hero-recos { list-style: none; margin: 0 0 18px; padding: 0; opacity: 0; animation: fadein 0.6s 0.1s ease-out forwards; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(255,255,255,0.82); }
-    .hero-recos li + li::before { content: "\00B7"; margin: 0 12px; color: rgba(255,255,255,0.45); }
+    .hero-recos { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 30px; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(255,255,255,0.8); opacity: 0; animation: fadein 0.6s 0.5s ease-out forwards; }
     .hero-recos .reco-principale { color: #FBE8A6; font-weight: 600; }
-    @media (max-width: 480px) { .hero-recos { flex-direction: column; align-items: center; font-size: 0.8rem; } .hero-recos li + li::before { content: none; } }
+    @media (max-width: 480px) { .hero-recos { flex-direction: column; align-items: center; font-size: 0.8rem; margin-top: 28px; } }
     .prob-icon-blue { background: var(--blue-light) !important; color: var(--blue) !important; }
 
     /* ===========================================================
@@ -784,12 +783,6 @@
   <div class="hero-overlay"></div>
   <div class="container">
     <div class="hero-content">
-      <ul class="hero-recos" aria-label="Distinctions">
-        <li>Prix Coup de Cœur, Trophées e-Santé 2025</li>
-        <li>Lauréate CRECE 2026</li>
-        <li>Lauréate du Concours Étudiant Créateur, Castres-Mazamet 2026</li>
-        <li class="reco-principale">Lauréate nationale, Prix Pépite 2026</li>
-      </ul>
       <div class="hero-overline">La plateforme de coordination du transport sanitaire</div>
       <div class="hero-brand">CareWay</div>
       <h1 class="hero-headline">
@@ -804,6 +797,12 @@
         </a>
         <a href="#pour-qui" class="btn btn-ghost">Découvrir la solution</a>
       </div>
+      <ul class="hero-recos" aria-label="Distinctions">
+        <li>Prix Coup de Cœur, Trophées e-Santé 2025</li>
+        <li>Lauréate CRECE 2026</li>
+        <li>Lauréate du Concours Étudiant Créateur, Castres-Mazamet 2026</li>
+        <li class="reco-principale">Lauréate nationale, Prix Pépite 2026</li>
+      </ul>
     </div>
   </div>
   <div class="scroll-cue">
