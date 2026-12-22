@@ -424,8 +424,8 @@
     .fd-deco-2 { position: absolute; top: -18px; right: -18px; width: 90px; height: 90px; border-radius: 50%; background: var(--blue-mid); opacity: 0.12; }
     .fondatrice-photo { border-radius: var(--r-xl); overflow: hidden; box-shadow: 0 32px 80px rgba(0,87,184,0.38); position: relative; z-index: 1; }
     .fondatrice-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 20%; }
-    .sceau-pepite { position: absolute; object-fit: contain; z-index: 2; top: 16px; right: 16px; width: clamp(72px, 24%, 104px); height: auto; aspect-ratio: 1/1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
-    .fondatrice-photo img.sceau-pepite { width: clamp(72px, 24%, 104px); aspect-ratio: 1/1; object-position: center; }
+    .sceau-pepite { position: absolute; object-fit: contain; z-index: 2; top: 16px; right: 16px; width: clamp(96px, 30%, 150px); height: auto; aspect-ratio: 1/1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+    .fondatrice-photo img.sceau-pepite { width: clamp(96px, 30%, 150px); aspect-ratio: 1/1; object-position: center; }
     .actu-card--pepite { position: relative; }
     .actu-card--pepite .sceau-pepite { top: 12px; right: 12px; width: 64px; }
     .fondatrice-content { color: var(--white); }
@@ -519,18 +519,23 @@
     .actu-intro .section-sub { margin: 0 auto; }
     /* Trois cartes a photo sur une ligne, la carte portrait (sans photo) en bandeau pleine largeur dessous :
        aucune carte seule ni zone vide. Sous 1000 px, une colonne. */
-    .actu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .actu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .actu-card--wide { grid-column: 1 / -1; }
+    .actu-card:not(.actu-card--portrait) .actu-photo { aspect-ratio: 16/10; }
+    .actu-card.actu-card--portrait { flex-direction: row; align-items: center; gap: 32px; }
+    .actu-card--portrait .actu-photo { flex: none; width: 200px; height: 200px; margin: 0; border-radius: var(--r-lg); }
+    .actu-portrait-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    @media (max-width: 680px) { .actu-card.actu-card--portrait { flex-direction: column; align-items: stretch; gap: 20px; } .actu-card--portrait .actu-photo { width: 100%; max-width: 260px; height: auto; } }
     .actu-card--wide .actu-quote { font-size: 1.08rem; max-width: 62ch; }
-    @media (max-width: 1100px) { .actu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .actu-desc, .actu-quote { text-align: left; } }
     @media (max-width: 680px) { .actu-grid { grid-template-columns: minmax(0, 1fr); } }
     .actu-card { display: flex; flex-direction: column; background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r-lg); padding: 28px; transition: box-shadow 0.2s, transform 0.2s; }
     .actu-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); }
     .actu-photo { width: calc(100% + 56px); margin: -28px -28px 16px; max-width: none; aspect-ratio: 1/1; object-fit: cover; object-position: center; border-radius: var(--r-lg) var(--r-lg) 0 0; }
     .actu-badge { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); width: fit-content; margin-bottom: 14px; }
     .actu-title { font-family: 'Sora', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--dark); line-height: 1.35; margin-bottom: 10px; }
-    .actu-desc { text-align: justify; hyphens: auto; -webkit-hyphens: auto; font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 8px; }
-    .actu-quote { text-align: justify; hyphens: auto; -webkit-hyphens: auto; font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; font-style: italic; border-left: 2px solid var(--teal); padding-left: 12px; margin-bottom: 16px; }
+    .actu-desc { text-align: justify; hyphens: manual; font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 8px; }
+    .actu-quote { text-align: justify; hyphens: manual; font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; font-style: italic; border-left: 2px solid var(--teal); padding-left: 12px; margin-bottom: 16px; }
     .actu-links { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 12px; }
     .actu-link { display: block; font-size: 0.82rem; font-weight: 600; color: var(--blue-mid); }
     .actu-link:hover { text-decoration: underline; }
@@ -713,9 +718,9 @@
     /* Reconnaissances : simple ligne de texte, sans pastille, sans icone, sans fond
        (retour de Romane, 22 decembre 2026 : les vignettes font "trop IA"). */
     .hero-recos { display: flex; align-items: center; justify-content: center; gap: 14px; width: fit-content; max-width: 100%; margin: 36px auto 0; text-align: left; color: rgba(255,255,255,0.8); opacity: 0; animation: fadein 0.6s 0.5s ease-out forwards; }
-    .hero-recos img { flex: none; width: 56px; height: 56px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35)); }
-    .hero-recos strong { display: block; color: #FBE8A6; font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
-    .hero-recos span { display: block; font-size: 0.82rem; line-height: 1.45; margin-top: 2px; }
+    .hero-recos img { flex: none; width: 96px; height: 96px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35)); }
+    .hero-recos strong { display: block; color: #FBE8A6; font-weight: 700; font-size: 1.1rem; line-height: 1.3; }
+    .hero-recos span { display: block; font-size: 0.9rem; line-height: 1.45; margin-top: 2px; }
     .hero-recos:hover strong { text-decoration: underline; }
     .prob-icon-blue { background: var(--blue-light) !important; color: var(--blue) !important; }
 
@@ -810,7 +815,7 @@
         <a href="#pour-qui" class="btn btn-ghost">Découvrir la solution</a>
       </div>
       <a href="#actualites" class="hero-recos">
-        <img src="./photos/SceauPepite2026.png" alt="" width="56" height="56" />
+        <img src="./photos/SceauPepite2026.png" alt="" width="96" height="96" />
         <div>
           <strong>Lauréate nationale du Prix Pépite 2026</strong>
           <span>Également distinguée au concours CRECE et à Castres-Mazamet</span>
@@ -1269,12 +1274,16 @@
           <a href="https://lnkd.in/p/euR5mkpC" target="_blank" rel="noopener" class="actu-link">Voir la publication LinkedIn</a>
         </div>
       </div>
-      <div class="actu-card actu-card--wide reveal" style="transition-delay:0.45s">
+      <div class="actu-card actu-card--wide actu-card--portrait reveal" style="transition-delay:0.45s">
+        
+        <img class="actu-photo" style="object-position: 62% center;" src="./photos/RomanePortraitISIS.jpg" alt="Romane Cano prenant la parole au micro lors de l'Université e-santé de Castres-Mazamet, novembre 2025" width="200" height="200" loading="lazy" />
+        <div class="actu-portrait-body">
         <span class="actu-badge">Portrait</span>
         <h3 class="actu-title">L'innovation au cœur d'ISIS</h3>
         <p class="actu-quote">« J'adore ma casquette de consultante métier [...] et l'entrepreneuriat me permet d'explorer une autre facette de l'innovation en santé. »</p>
         <div class="actu-links">
           <a href="https://isis.univ-jfc.fr/actualites/linnovation-au-coeur-disis-eleve-apprentie-entrepreneuse-romane-concoit-plateforme" target="_blank" rel="noopener" class="actu-link">Lire le portrait sur ISIS</a>
+        </div>
         </div>
       </div>
     </div>
