@@ -519,7 +519,7 @@
     .actu-card { display: flex; flex-direction: column; background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r-lg); padding: 28px; transition: box-shadow 0.2s, transform 0.2s; }
     .actu-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); }
     .actu-photo { width: calc(100% + 56px); margin: -28px -28px 16px; max-width: none; aspect-ratio: 1/1; object-fit: cover; object-position: center; border-radius: var(--r-lg) var(--r-lg) 0 0; }
-    .actu-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); background: var(--teal-light); padding: 5px 12px; border-radius: 100px; width: fit-content; margin-bottom: 14px; }
+    .actu-badge { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); width: fit-content; margin-bottom: 14px; }
     .actu-title { font-family: 'Sora', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--dark); line-height: 1.35; margin-bottom: 10px; }
     .actu-desc { font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 8px; }
     .actu-quote { font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; font-style: italic; border-left: 2px solid var(--teal); padding-left: 12px; margin-bottom: 16px; }
@@ -695,18 +695,17 @@
        DIVERS - SCROLL PROGRESS · HERO AWARD · UTILS
     =========================================================== */
     .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--teal) 0%, var(--blue-mid) 100%); z-index: 400; width: 0%; pointer-events: none; }
-    .hero-awards { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; opacity: 0; animation: fadein 0.6s 0.1s ease-out forwards; }
     /* Traitement "ruban" (bordure gauche pleine + coins arrondis seulement a
        droite) plutot qu'une pilule rounded-full generique (retour CareWay
        "ca fait tres IA" le 2026-10-13) : meme logique que .fd-quote plus
        bas sur la page (accent de couleur a gauche, border-radius asymetrique),
        pour rester dans le langage de forme deja etabli sur le site. */
-    .hero-award { display: inline-flex; align-items: center; gap: 7px; padding: 7px 16px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); border-radius: 100px; color: rgba(255,255,255,0.92); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; white-space: nowrap; }
-    .hero-award .award-icon { color: #E8B923; flex-shrink: 0; }
-    .hero-award-top { background: rgba(232,185,35,0.14); border-color: rgba(232,185,35,0.4); color: #FBE8A6; }
-    .award-icon { width: 14px; height: 14px; flex-shrink: 0; }
-    /* Petits ecrans : un titre long (ex. concours de Castres-Mazamet) passe sur deux lignes au lieu de deborder. */
-    @media (max-width: 480px) { .hero-award { white-space: normal; border-radius: 18px; line-height: 1.35; } }
+    /* Reconnaissances : simple ligne de texte, sans pastille, sans icone, sans fond
+       (retour de Romane, 22 decembre 2026 : les vignettes font "trop IA"). */
+    .hero-recos { list-style: none; margin: 0 0 18px; padding: 0; opacity: 0; animation: fadein 0.6s 0.1s ease-out forwards; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(255,255,255,0.82); }
+    .hero-recos li + li::before { content: "\00B7"; margin: 0 12px; color: rgba(255,255,255,0.45); }
+    .hero-recos .reco-principale { color: #FBE8A6; font-weight: 600; }
+    @media (max-width: 480px) { .hero-recos { flex-direction: column; align-items: center; font-size: 0.8rem; } .hero-recos li + li::before { content: none; } }
     .prob-icon-blue { background: var(--blue-light) !important; color: var(--blue) !important; }
 
     /* ===========================================================
@@ -785,12 +784,12 @@
   <div class="hero-overlay"></div>
   <div class="container">
     <div class="hero-content">
-      <div class="hero-awards">
-        <div class="hero-award"><svg class="award-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M9 12.5 7 21l5-2.5L17 21l-2-8.5"/></svg> Prix Coup de Cœur · Trophées e-Santé 2025</div>
-        <div class="hero-award"><svg class="award-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M9 12.5 7 21l5-2.5L17 21l-2-8.5"/></svg> Lauréate CRECE 2026</div>
-        <div class="hero-award"><svg class="award-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M9 12.5 7 21l5-2.5L17 21l-2-8.5"/></svg> Lauréate du Concours Étudiant Créateur · Castres-Mazamet 2026</div>
-        <div class="hero-award hero-award-top"><svg class="award-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M9 12.5 7 21l5-2.5L17 21l-2-8.5"/></svg> Lauréate nationale · Prix Pépite 2026</div>
-      </div>
+      <ul class="hero-recos" aria-label="Distinctions">
+        <li>Prix Coup de Cœur, Trophées e-Santé 2025</li>
+        <li>Lauréate CRECE 2026</li>
+        <li>Lauréate du Concours Étudiant Créateur, Castres-Mazamet 2026</li>
+        <li class="reco-principale">Lauréate nationale, Prix Pépite 2026</li>
+      </ul>
       <div class="hero-overline">La plateforme de coordination du transport sanitaire</div>
       <div class="hero-brand">CareWay</div>
       <h1 class="hero-headline">
