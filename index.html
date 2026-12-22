@@ -424,6 +424,10 @@
     .fd-deco-2 { position: absolute; top: -18px; right: -18px; width: 90px; height: 90px; border-radius: 50%; background: var(--blue-mid); opacity: 0.12; }
     .fondatrice-photo { border-radius: var(--r-xl); overflow: hidden; box-shadow: 0 32px 80px rgba(0,87,184,0.38); position: relative; z-index: 1; }
     .fondatrice-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 20%; }
+    .sceau-pepite { position: absolute; object-fit: contain; z-index: 2; top: 16px; right: 16px; width: clamp(72px, 24%, 104px); height: auto; aspect-ratio: 1/1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+    .fondatrice-photo img.sceau-pepite { width: clamp(72px, 24%, 104px); aspect-ratio: 1/1; object-position: center; }
+    .actu-card--pepite { position: relative; }
+    .actu-card--pepite .sceau-pepite { top: 12px; right: 12px; width: 64px; }
     .fondatrice-content { color: var(--white); }
     .fd-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4ECDC4; margin-bottom: 14px; }
     .fd-name { font-family: 'Sora', sans-serif; font-size: clamp(1.8rem,3vw,2.4rem); font-weight: 800; line-height: 1.15; margin-bottom: 6px; }
@@ -1159,6 +1163,7 @@
         <div class="fd-deco-2"></div>
         <div class="fondatrice-photo">
           <img src="./photos/RomanePrixPepite2026.jpg" alt="Romane Cano, Fondatrice &amp; CEO CareWay, lauréate nationale du Prix Pépite 2026" loading="lazy" />
+          <img class="sceau-pepite" src="./photos/SceauPepite2026.png" alt="Sceau Prix Pépite 2026, lauréat" width="104" height="104" loading="lazy" />
         </div>
       </div>
       <div class="fondatrice-content reveal-r">
@@ -1247,8 +1252,9 @@
           <a href="https://lnkd.in/p/eFNQgiY5" target="_blank" rel="noopener" class="actu-link">Voir la publication LinkedIn</a>
         </div>
       </div>
-      <div class="actu-card reveal" style="transition-delay:0.35s">
+      <div class="actu-card actu-card--pepite reveal" style="transition-delay:0.35s">
         <img class="actu-photo" src="./photos/RomanePrixPepite2026.jpg" alt="Romane Cano sur scène lors de la cérémonie de remise du Prix Pépite, 17 novembre 2026" loading="lazy" />
+        <img class="sceau-pepite" src="./photos/SceauPepite2026.png" alt="Sceau Prix Pépite 2026, lauréat" width="64" height="64" loading="lazy" />
         <span class="actu-badge">Distinction · 2026</span>
         <h3 class="actu-title">CareWay, lauréate régionale et nationale du Prix Pépite 2026</h3>
         <p class="actu-desc">Romane Cano, fondatrice de CareWay, désignée lauréate régionale puis lauréate nationale du Prix Pépite 2026 (ministère de l'Enseignement supérieur et de la Recherche / Bpifrance), qui distingue chaque année les meilleurs projets entrepreneuriaux étudiants en France.</p>
