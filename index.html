@@ -515,10 +515,11 @@
     .actu-intro .section-sub { margin: 0 auto; }
     /* Trois cartes a photo sur une ligne, la carte portrait (sans photo) en bandeau pleine largeur dessous :
        aucune carte seule ni zone vide. Sous 1000 px, une colonne. */
-    .actu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .actu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
     .actu-card--wide { grid-column: 1 / -1; }
     .actu-card--wide .actu-quote { font-size: 1.08rem; max-width: 62ch; }
-    @media (max-width: 1000px) { .actu-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 1100px) { .actu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .actu-grid { grid-template-columns: minmax(0, 1fr); } }
     .actu-card { display: flex; flex-direction: column; background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r-lg); padding: 28px; transition: box-shadow 0.2s, transform 0.2s; }
     .actu-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); }
     .actu-photo { width: calc(100% + 56px); margin: -28px -28px 16px; max-width: none; aspect-ratio: 1/1; object-fit: cover; object-position: center; border-radius: var(--r-lg) var(--r-lg) 0 0; }
@@ -1240,7 +1241,19 @@
         <h3 class="actu-title">Prix Coup de Cœur du Jury</h3>
         <p class="actu-desc">Trophées de la e-Santé 2025, Castres-Mazamet - CareWay récompensée pour son approche de la coordination du transport sanitaire.</p>
       </div>
-      <div class="actu-card actu-card--wide reveal" style="transition-delay:0.35s">
+      <div class="actu-card reveal" style="transition-delay:0.35s">
+        <img class="actu-photo" style="object-position: 47% center;" src="./photos/EtudiantsCreateurs2026.jpg" alt="Romane Cano, tenant son diplôme, parmi les lauréats et les organisateurs du concours Les Étudiants créateurs de Castres-Mazamet" loading="lazy" />
+        <span class="actu-badge">Distinction · 2026</span>
+        <h3 class="actu-title">Prix spécial du jury, Les Étudiants créateurs de Castres-Mazamet</h3>
+        <p class="actu-desc">Concours 2025-2026 organisé par la Communauté d'agglomération de Castres-Mazamet et le Syndicat mixte pour l'enseignement supérieur du sud du Tarn - 750 € de dotation pour CareWay.</p>
+        <div class="actu-links">
+          <a href="https://www.castres-mazamet.fr/sites/castres-mazamet.fr/www.castres-mazamet.fr/files/inline-files/Deliberation%2010%20-%20Concours%20les%20%C3%A9tudiants%20cr%C3%A9ateurs%20de%20Castres-Mazamet%20-%20attribution%20des%20dotations%20financi%C3%A8res%20aux%20laur%C3%A9ats.pdf" target="_blank" rel="noopener" class="actu-link">Délibération officielle (PDF) →</a>
+          <a href="https://lnkd.in/p/edQsyD7N" target="_blank" rel="noopener" class="actu-link">Annonce des lauréats sur LinkedIn →</a>
+          <a href="https://lnkd.in/p/eT7Tk47M" target="_blank" rel="noopener" class="actu-link">Voir la publication LinkedIn →</a>
+          <a href="https://lnkd.in/p/eFNQgiY5" target="_blank" rel="noopener" class="actu-link">Voir la publication LinkedIn →</a>
+        </div>
+      </div>
+      <div class="actu-card actu-card--wide reveal" style="transition-delay:0.45s">
         <span class="actu-badge">Portrait</span>
         <h3 class="actu-title">L'innovation au cœur d'ISIS</h3>
         <p class="actu-quote">« J'adore ma casquette de consultante métier [...] et l'entrepreneuriat me permet d'explorer une autre facette de l'innovation en santé. »</p>
