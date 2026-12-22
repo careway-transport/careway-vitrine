@@ -712,9 +712,11 @@
        pour rester dans le langage de forme deja etabli sur le site. */
     /* Reconnaissances : simple ligne de texte, sans pastille, sans icone, sans fond
        (retour de Romane, 22 decembre 2026 : les vignettes font "trop IA"). */
-    .hero-recos { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 30px; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(255,255,255,0.8); opacity: 0; animation: fadein 0.6s 0.5s ease-out forwards; }
-    .hero-recos .reco-principale { color: #FBE8A6; font-weight: 600; }
-    @media (max-width: 480px) { .hero-recos { flex-direction: column; align-items: center; font-size: 0.8rem; margin-top: 28px; } }
+    .hero-recos { display: flex; align-items: center; justify-content: center; gap: 14px; width: fit-content; max-width: 100%; margin: 36px auto 0; text-align: left; color: rgba(255,255,255,0.8); opacity: 0; animation: fadein 0.6s 0.5s ease-out forwards; }
+    .hero-recos img { flex: none; width: 56px; height: 56px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35)); }
+    .hero-recos strong { display: block; color: #FBE8A6; font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+    .hero-recos span { display: block; font-size: 0.82rem; line-height: 1.45; margin-top: 2px; }
+    .hero-recos:hover strong { text-decoration: underline; }
     .prob-icon-blue { background: var(--blue-light) !important; color: var(--blue) !important; }
 
     /* ===========================================================
@@ -807,12 +809,13 @@
         </a>
         <a href="#pour-qui" class="btn btn-ghost">Découvrir la solution</a>
       </div>
-      <ul class="hero-recos" aria-label="Distinctions">
-        <li>Prix Coup de Cœur, Trophées e-Santé 2025</li>
-        <li>Lauréate CRECE 2026</li>
-        <li>Lauréate du Concours Étudiant Créateur, Castres-Mazamet 2026</li>
-        <li class="reco-principale">Lauréate nationale, Prix Pépite 2026</li>
-      </ul>
+      <a href="#actualites" class="hero-recos">
+        <img src="./photos/SceauPepite2026.png" alt="" width="56" height="56" />
+        <div>
+          <strong>Lauréate nationale du Prix Pépite 2026</strong>
+          <span>Également distinguée au concours CRECE et à Castres-Mazamet</span>
+        </div>
+      </a>
     </div>
   </div>
   <div class="scroll-cue">
