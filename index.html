@@ -223,10 +223,10 @@
       background: #4ECDC4; border-radius: 2px;
     }
 
-    /* CareWay brand - HUGE */
+    /* Nom CareWay du haut de page : lisible sans écraser le titre */
     .hero-brand {
       font-family: 'Sora', sans-serif;
-      font-size: clamp(4rem, 10vw, 7.5rem);
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
       font-weight: 800; line-height: 1.15;
       background: linear-gradient(135deg, var(--white) 30%, #4ECDC4 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
@@ -424,10 +424,10 @@
     .fd-deco-2 { position: absolute; top: -18px; right: -18px; width: 90px; height: 90px; border-radius: 50%; background: var(--blue-mid); opacity: 0.12; }
     .fondatrice-photo { border-radius: var(--r-xl); overflow: hidden; box-shadow: 0 32px 80px rgba(0,87,184,0.38); position: relative; z-index: 1; }
     .fondatrice-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 20%; }
-    .sceau-pepite { position: absolute; object-fit: contain; z-index: 2; top: 16px; right: 16px; width: clamp(96px, 30%, 150px); height: auto; aspect-ratio: 1/1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
-    .fondatrice-photo img.sceau-pepite { width: clamp(96px, 30%, 150px); aspect-ratio: 1/1; object-position: center; }
+    .sceau-pepite { position: absolute; object-fit: contain; z-index: 2; top: 14px; right: 14px; width: clamp(64px, 20%, 88px); height: auto; aspect-ratio: 1/1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+    .fondatrice-photo img.sceau-pepite { width: clamp(64px, 20%, 88px); aspect-ratio: 1/1; object-position: center; }
     .actu-card--pepite { position: relative; }
-    .actu-card--pepite .sceau-pepite { top: 12px; right: 12px; width: 64px; }
+    .actu-card--pepite .sceau-pepite { top: 10px; right: 10px; width: 52px; }
     .fondatrice-content { color: var(--white); }
     .fd-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4ECDC4; margin-bottom: 14px; }
     .fd-name { font-family: 'Sora', sans-serif; font-size: clamp(1.8rem,3vw,2.4rem); font-weight: 800; line-height: 1.15; margin-bottom: 6px; }
@@ -721,9 +721,9 @@
     /* Reconnaissances : simple ligne de texte, sans pastille, sans icone, sans fond
        (retour de Romane, 22 decembre 2026 : les vignettes font "trop IA"). */
     .hero-recos { display: flex; align-items: center; justify-content: center; gap: 14px; width: fit-content; max-width: 100%; margin: 36px auto 0; text-align: left; color: rgba(255,255,255,0.8); opacity: 0; animation: fadein 0.6s 0.5s ease-out forwards; }
-    .hero-recos img { flex: none; width: 96px; height: 96px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35)); }
-    .hero-recos strong { display: block; color: #FBE8A6; font-weight: 700; font-size: 1.1rem; line-height: 1.3; }
-    .hero-recos span { display: block; font-size: 0.9rem; line-height: 1.45; margin-top: 2px; }
+    .hero-recos img { flex: none; width: 60px; height: 60px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35)); }
+    .hero-recos strong { display: block; color: #FBE8A6; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+    .hero-recos span { display: block; font-size: 0.85rem; line-height: 1.45; margin-top: 2px; }
     .hero-recos:hover strong { text-decoration: underline; }
     .prob-icon-blue { background: var(--blue-light) !important; color: var(--blue) !important; }
 
@@ -741,8 +741,11 @@
       .footer-top { grid-template-columns: 1fr; gap: 32px; }
       .probleme-grid { grid-template-columns: 1fr; gap: 48px; }
     }
+    @media (min-width: 1800px) { html { font-size: 112.5%; } .container { max-width: 1400px; } }
+    @media (min-width: 2400px) { html { font-size: 131%; } .container { max-width: 1700px; } }
+    @media (max-width: 600px) { .hero-recos { margin-top: 24px; padding-right: 56px; } .hero-recos img { width: 52px; height: 52px; } }
     @media (max-width: 600px) {
-      .hero-brand { font-size: 3.5rem; }
+      .hero-brand { font-size: 2.8rem; }
       .hero-actions { flex-direction: column; }
       .btn { width: 100%; justify-content: center; }
       .stats-band { grid-template-columns: repeat(2,1fr); }
@@ -818,7 +821,7 @@
         <a href="#pour-qui" class="btn btn-ghost">Découvrir la solution</a>
       </div>
       <a href="#actualites" class="hero-recos">
-        <img src="./photos/SceauPepite2026.png" alt="" width="96" height="96" />
+        <img src="./photos/SceauPepite2026.png" alt="" width="60" height="60" />
         <div>
           <strong>Lauréate nationale du Prix Pépite 2026</strong>
           <span>Également distinguée au concours CRECE et à Castres-Mazamet</span>
