@@ -1746,7 +1746,9 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       try {
-        await fetch('/', { method: 'POST', body: new FormData(form) });
+        const response = await fetch('/', { method: 'POST', body: new FormData(form) });
+        // fetch ne lève pas d'erreur quand le serveur refuse l'envoi
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         form.reset();
         msg.style.cssText = 'display:block;background:var(--teal-light);color:var(--teal-dark)';
         msg.textContent = '✓ Votre message a bien été envoyé. Nous vous répondons dans les 24h ouvrées.';

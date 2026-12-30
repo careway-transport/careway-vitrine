@@ -11,3 +11,45 @@
   to = "https://carewaytransport.fr/:splat"
   status = 301
   force = true
+
+# Anciennes pages de démonstration retirées : les adresses déjà partagées
+# mènent à l'espace de connexion actuel, ou à l'accueil pour la maquette.
+[[redirects]]
+  from = "/login"
+  to = "https://pm.carewaytransport.fr/login"
+  status = 302
+
+[[redirects]]
+  from = "/login.html"
+  to = "https://pm.carewaytransport.fr/login"
+  status = 302
+
+[[redirects]]
+  from = "/register"
+  to = "https://pm.carewaytransport.fr/login"
+  status = 302
+
+[[redirects]]
+  from = "/register.html"
+  to = "https://pm.carewaytransport.fr/login"
+  status = 302
+
+[[redirects]]
+  from = "/dashboard"
+  to = "https://pm.carewaytransport.fr/login"
+  status = 302
+
+[[redirects]]
+  from = "/dashboard.html"
+  to = "https://pm.carewaytransport.fr/login"
+  status = 302
+
+[[redirects]]
+  from = "/v2-medical"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/v2-medical.html"
+  to = "/"
+  status = 302
